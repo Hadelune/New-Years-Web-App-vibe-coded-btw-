@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year Capsule & Roulette</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <main class="app">
+    <section class="card">
+      <h1>New Year Capsule</h1>
+      <p id="countdown" class="muted"></p>
+      <div class="row">
+        <input id="name" placeholder="Your name" />
+        <input id="note" placeholder="Prediction, wish, or inside joke..." />
+        <button id="add">Seal Note</button>
+      </div>
+      <div class="row controls">
+        <button id="toggleLock" class="secondary">Unlock Notes (Demo)</button>
+        <button id="burst" class="secondary">Launch Fireworks</button>
+      </div>
+      <ul id="notes"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Midnight Roulette</h2>
+      <p class="prompt" id="prompt">Hit spin for a toast or superlative.</p>
+      <button id="spin">Spin Prompt</button>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
