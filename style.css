@@ -115,40 +115,53 @@ li {
 
 .ballot-form {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 0.85rem;
   margin-top: 0.75rem;
 }
 
-.field {
+.card .field {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 0.35rem;
+  margin: 0;
 }
 
-.field span {
+.card .field > span {
+  display: block;
   font-size: 0.82rem;
   font-weight: 600;
   color: #b7c2ea;
   letter-spacing: 0.02em;
 }
 
-select {
+.card select {
+  display: block;
   width: 100%;
-  background: #0a0e1d;
-  color: var(--text);
-  border: 1px solid #ffffff30;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #0a0e1d;
+  color: #eef2ff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
   padding: 0.75rem 0.9rem;
   font-size: 0.95rem;
+  font-family: inherit;
   cursor: pointer;
 }
 
-select:focus {
+.card select option {
+  background-color: #0a0e1d;
+  color: #eef2ff;
+}
+
+.card select:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent, #f5b942);
 }
 
 .full-btn {
   width: 100%;
   padding: 0.75rem;
-  margin-top: 0.15rem;
 }
