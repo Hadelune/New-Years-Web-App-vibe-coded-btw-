@@ -23,9 +23,13 @@
       <span id="trackStatus" class="muted">Tap anywhere for music</span>
     </div>
 
+    <header id="countdown" class="countdown-hero" aria-live="polite">
+      <span class="countdown-label">Time until midnight</span>
+      <span id="countdownClock" class="countdown-clock">0h 0m 0s</span>
+    </header>
+
     <section class="card">
       <h1>New Year Capsule</h1>
-      <p id="countdown" class="muted"></p>
       <div class="row">
         <input id="name" placeholder="Your name" />
         <input id="note" placeholder="Prediction, wish, or inside joke..." />
@@ -53,27 +57,9 @@
           </select>
         </label>
 
-        <label class="field">
-          <span>Award Category</span>
-          <select id="category">
-            <option value="mvp">MVP of the Year</option>
-            <option value="fail">Funniest Fail</option>
-            <option value="midnight">Most Likely to Sleep Through Midnight</option>
-            <option value="main_char">Main Character Energy</option>
-          </select>
-        </label>
+        <div id="ballotCards" class="ballot-cards"></div>
 
-        <label class="field">
-          <span>Your Vote</span>
-          <select id="nominee">
-            <option value="Jasmin">Jasmin</option>
-            <option value="Stephene">Stephene</option>
-            <option value="Kathleen">Kathleen</option>
-            <option value="Mike">Mike</option>
-          </select>
-        </label>
-
-        <button id="vote" class="full-btn">Save Vote</button>
+        <button id="vote" class="full-btn">Save Votes</button>
       </div>
 
       <div id="results" class="results"></div>

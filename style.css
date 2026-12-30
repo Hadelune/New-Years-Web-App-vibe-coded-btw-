@@ -120,6 +120,15 @@ li {
   margin-top: 0.75rem;
 }
 
+.ballot-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+body.is-results #ballotCards {
+  display: none !important;
+}
+
 .card .field {
   display: grid;
   grid-template-columns: 1fr;
@@ -487,4 +496,32 @@ body.midnight-transitioning .card:nth-of-type(3) {
     transition: none !important;
     animation: none !important;
   }
+}
+
+.countdown-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.countdown-label {
+  font-size: clamp(1.35rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.countdown-clock {
+  font-size: clamp(2rem, 5.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }

@@ -4,8 +4,7 @@ import {
   ref,
   push,
   onValue,
-  set,
-  update
+  set
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 const firebaseConfig = {
@@ -29,10 +28,10 @@ const resRef = ref(db, "capsule/resolutions");
 
 const CREW = ["Jasmin", "Stephene", "Kathleen", "Mike"];
 const categoryLabels = {
-  mvp: "MVP of the Year",
-  fail: "Funniest Fail",
-  midnight: "Most Likely to Sleep Through Midnight",
-  main_char: "Main Character Energy"
+  minmaxer: "The Most Professional Minmaxer",
+  meme: "Most Meme'd On of the Year",
+  racist: "Most Racist",
+  adik: "Pinaka Adik sa Games"
 };
 
 let state = { unlocked: false, notes: [] };
@@ -41,9 +40,13 @@ let latestResolutions = null;
 
 const notesEl = document.getElementById("notes");
 const countdownEl = document.getElementById("countdown");
+const countdownLabelEl = countdownEl?.querySelector(".countdown-label");
+const countdownClockEl = document.getElementById("countdownClock");
 const resultsEl = document.getElementById("results");
 const statusEl = document.getElementById("voterStatus");
 const voterSelect = document.getElementById("voter");
+const ballotCardsEl = document.getElementById("ballotCards");
+const voteBtn = document.getElementById("vote");
 const target = new Date(new Date().getFullYear() + 1, 0, 1, 0, 0, 0);
 
 function isPastMidnight() {
@@ -68,7 +71,7 @@ function applyMidnightMode() {
 }
 
 // --- Soundtrack (Before / Countdown Carryover) ---
-const COUNTDOWN_SECONDS = 58; // Xenogenesis beat drop hits at 0:58
+const COUNTDOWN_SECONDS = 58; // switch to Xenogenesis in the last 58s
 const tracks = {
   before: Object.assign(new Audio("audio/Kampana Ng Simbahan.mp3"), { loop: true, preload: "auto" }),
   countdown: Object.assign(new Audio("audio/Xenogenesis.mp3"), { loop: false, preload: "auto" })
@@ -105,15 +108,6 @@ function getPhase() {
   return "before";
 }
 
-function getCountdownSeekTime() {
-  const diffSec = (target - new Date()) / 1000;
-  // If we're 40s before midnight, elapsed is 58 - 40 = 18s into the track
-  if (diffSec <= COUNTDOWN_SECONDS && diffSec > 0) {
-    return COUNTDOWN_SECONDS - diffSec;
-  }
-  return 0;
-}
-
 function syncMusic() {
   const nextPhase = getPhase();
   const labels = {
@@ -130,7 +124,7 @@ function syncMusic() {
 
     if (audioUnlocked && !carryingOverCountdown) {
       const nextAudio = tracks[activePhase];
-      nextAudio.currentTime = activePhase === "countdown" ? getCountdownSeekTime() : 0;
+      nextAudio.currentTime = 0;
       nextAudio.play().catch((err) => console.warn("Audio play blocked:", err));
     }
   } else if (audioUnlocked && tracks[activePhase]?.paused && !isMuted && tracks[activePhase].loop) {
@@ -150,7 +144,7 @@ function unlockAudio() {
   activePhase = phase;
   const current = tracks[phase];
   if (current) {
-    current.currentTime = phase === "countdown" ? getCountdownSeekTime() : 0;
+    current.currentTime = 0;
     current.play().catch((err) => console.warn("Audio unlock failed:", err));
   }
   syncMusic();
@@ -202,7 +196,7 @@ function createMidnightTransitionNodes() {
     banner.className = "midnight-banner";
     banner.setAttribute("role", "status");
     banner.setAttribute("aria-live", "polite");
-    banner.textContent = "✨ Happy New Year — Capsules Unlocked";
+    banner.textContent = "✨ Happy New Year!!! ✨";
     document.body.appendChild(banner);
   }
 }
@@ -262,10 +256,12 @@ function tick() {
   syncMusic();
 
   if (locked) {
-    countdownEl.textContent = "Happy New Year — capsules are open!";
+    if (countdownLabelEl) countdownLabelEl.textContent = "Results are Out";
+    if (countdownClockEl) countdownClockEl.textContent = "Happy New Year!!!";
     if (!state.unlocked) set(unlockedRef, true);
     renderNotes();
     renderResolutions();
+    renderBallotForm();
     renderResults(latestBallots);
     return;
   }
@@ -274,7 +270,8 @@ function tick() {
   const h = Math.floor(diff / 36e5);
   const m = Math.floor((diff % 36e5) / 6e4);
   const s = Math.floor((diff % 6e4) / 1000);
-  countdownEl.textContent = `Time until midnight: ${h}h ${m}m ${s}s`;
+  if (countdownLabelEl) countdownLabelEl.textContent = "Time Until Midnight";
+  if (countdownClockEl) countdownClockEl.textContent = `${h}h ${m}m ${s}s`;
 }
 
 document.getElementById("add").onclick = () => {
@@ -289,19 +286,77 @@ document.getElementById("add").onclick = () => {
 const VOTE_FLAG_KEY = "ny_2026_has_voted";
 let hasVotedLocally = localStorage.getItem(VOTE_FLAG_KEY) === "true";
 
+function getSubmittedCrew(ballots) {
+  return CREW.filter((name) => {
+    const picks = ballots?.[name];
+    return picks && typeof picks === "object" && Object.keys(picks).length > 0;
+  });
+}
+
+function renderBallotForm() {
+  const voter = voterSelect.value;
+  const locked = isPastMidnight();
+  ballotCardsEl.innerHTML = "";
+
+  if (!voter) {
+    voteBtn.disabled = true;
+    ballotCardsEl.innerHTML = '<p class="muted">Select your name above to vote for the others.</p>';
+    return;
+  }
+
+  voteBtn.disabled = locked;
+  const existing = latestBallots[voter] || {};
+  const others = CREW.filter((name) => name !== voter);
+
+  for (const person of others) {
+    const savedCat = Object.entries(existing).find(([, nominee]) => nominee === person)?.[0] || "";
+
+    const field = document.createElement("label");
+    field.className = "field";
+
+    const title = document.createElement("span");
+    title.textContent = `Award for ${person}`;
+
+    const select = document.createElement("select");
+    select.className = "award-pick";
+    select.dataset.nominee = person;
+    select.disabled = locked;
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose an award...";
+    select.appendChild(placeholder);
+
+    for (const [catKey, label] of Object.entries(categoryLabels)) {
+      const opt = document.createElement("option");
+      opt.value = catKey;
+      opt.textContent = label;
+      if (catKey === savedCat) opt.selected = true;
+      select.appendChild(opt);
+    }
+
+    field.appendChild(title);
+    field.appendChild(select);
+    ballotCardsEl.appendChild(field);
+  }
+}
+
 function renderResults(ballots) {
-  const votersCount = Object.keys(ballots).length;
+  const submittedCrew = getSubmittedCrew(ballots);
+  const votersCount = submittedCrew.length;
   const unlocked = isPastMidnight();
-  statusEl.textContent = `${votersCount} / ${CREW.length} submitted`;
+  statusEl.textContent = votersCount
+    ? `${votersCount} / ${CREW.length} submitted (${submittedCrew.join(", ")})`
+    : `0 / ${CREW.length} submitted`;
   resultsEl.innerHTML = "";
 
   if (!unlocked) {
     const selectedVoter = voterSelect.value;
-    const hasSubmittedInDb = Boolean(selectedVoter && ballots[selectedVoter]);
+    const hasSubmittedInDb = Boolean(selectedVoter && submittedCrew.includes(selectedVoter));
 
     resultsEl.innerHTML = hasSubmittedInDb
-      ? '<p class="muted">Vote saved! Results unlock at midnight.</p>'
-      : '<p class="muted">Cast your vote now — winners will be revealed at midnight.</p>';
+      ? '<p class="muted">Votes saved! Results unlock at midnight.</p>'
+      : '<p class="muted">Cast your votes now — winners will be revealed at midnight.</p>';
     return;
   }
 
@@ -312,7 +367,8 @@ function renderResults(ballots) {
 
   for (const [catKey, label] of Object.entries(categoryLabels)) {
     const counts = Object.fromEntries(CREW.map((name) => [name, 0]));
-    for (const picks of Object.values(ballots)) {
+    for (const name of submittedCrew) {
+      const picks = ballots[name];
       const pick = picks?.[catKey];
       if (pick && pick in counts) counts[pick] += 1;
     }
@@ -339,18 +395,27 @@ function renderResults(ballots) {
   }
 }
 
-document.getElementById("vote").onclick = () => {
+voteBtn.onclick = () => {
   const voter = voterSelect.value;
-  const category = document.getElementById("category").value;
-  const nominee = document.getElementById("nominee").value;
-
-  if (!voter || !category || !nominee) {
-    statusEl.textContent = "Pick your name, category, and nominee before saving.";
-    renderResults(latestBallots);
+  if (!voter) {
+    statusEl.textContent = "Pick your name first.";
     return;
   }
 
-  update(ref(db, `capsule/ballots/${voter}`), { [category]: nominee })
+  const picks = {};
+  const selects = ballotCardsEl.querySelectorAll(".award-pick");
+  for (const sel of selects) {
+    if (sel.value) {
+      picks[sel.value] = sel.dataset.nominee;
+    }
+  }
+
+  if (!Object.keys(picks).length) {
+    statusEl.textContent = "Choose at least one award before saving.";
+    return;
+  }
+
+  set(ref(db, `capsule/ballots/${voter}`), picks)
     .then(() => {
       hasVotedLocally = true;
       localStorage.setItem(VOTE_FLAG_KEY, "true");
@@ -364,6 +429,7 @@ document.getElementById("vote").onclick = () => {
 
 onValue(ballotsRef, (snapshot) => {
   latestBallots = snapshot.val() || {};
+  renderBallotForm();
   renderResults(latestBallots);
 });
 
@@ -626,6 +692,7 @@ onValue(resRef, (snapshot) => {
 });
 
 voterSelect.addEventListener("change", () => {
+  renderBallotForm();
   renderResolutions();
   renderResults(latestBallots);
 });
@@ -653,5 +720,6 @@ voterSelect.addEventListener("change", () => {
 })();
 
 renderNotes();
+renderBallotForm();
 tick();
 setInterval(tick, 1000);
