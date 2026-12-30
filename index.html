@@ -9,6 +9,20 @@
 <body>
   <canvas id="fx"></canvas>
   <main class="app">
+    <div class="audio-bar">
+      <button id="muteBtn" class="secondary small-btn" type="button">🔊 Mute</button>
+      <input
+        id="volumeSlider"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.5"
+        aria-label="Music volume"
+      />
+      <span id="trackStatus" class="muted">Tap anywhere for music</span>
+    </div>
+
     <section class="card">
       <h1>New Year Capsule</h1>
       <p id="countdown" class="muted"></p>
@@ -18,13 +32,12 @@
         <button id="add">Seal Note</button>
       </div>
       <div class="row controls">
-        <button id="toggleLock" class="secondary">Unlock Notes (Demo)</button>
         <button id="burst" class="secondary">Launch Fireworks</button>
       </div>
       <ul id="notes"></ul>
     </section>
 
-<section class="card">
+    <section class="card">
       <h2>2026 Awards</h2>
       <p class="muted" id="voterStatus">0 / 4 submitted</p>
 
@@ -64,6 +77,27 @@
       </div>
 
       <div id="results" class="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>2027 Group Resolution</h2>
+      <p class="muted">Pitch as many ideas as you want, then vote. Top 3 take the podium at 2027 midnight.</p>
+      <div class="pitch-box">
+        <div class="row">
+          <input id="resInput" placeholder="e.g., Monthly game night, finish a coop game..." />
+          <button id="addRes">Pitch Idea</button>
+        </div>
+        <div class="pitch-footer">
+          <span id="pitchCount" class="muted">Select your name above to track your pitches.</span>
+          <button id="bulkPitchToggle" class="secondary small-btn" type="button">Paste multiple</button>
+        </div>
+        <div id="bulkPitchArea" class="bulk-pitch" hidden>
+          <textarea id="resBulkInput" rows="3" placeholder="One idea per line..."></textarea>
+          <button id="addBulkRes" type="button">Add All Ideas</button>
+        </div>
+      </div>
+      <div id="resPodium" class="podium" hidden></div>
+      <ul id="resList" class="res-list"></ul>
     </section>
   </main>
 

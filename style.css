@@ -165,3 +165,326 @@ li {
   width: 100%;
   padding: 0.75rem;
 }
+
+.results {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.cat-box {
+  background: #0e1429;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent, #f5b942);
+}
+
+.cat-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--accent, #f5b942);
+}
+
+.card .tally-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+  font-size: 0.92rem;
+}
+
+.card .tally-row strong {
+  font-variant-numeric: tabular-nums;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.res-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.res-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #0e1429;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+}
+
+.res-text {
+  flex: 1;
+}
+
+.res-meta {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  margin-top: 0.15rem;
+}
+
+.vote-btn {
+  background: #273261;
+  color: var(--text);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.vote-btn.voted {
+  background: var(--accent);
+  color: #141414;
+}
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.podium-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 0.75rem 0.6rem;
+  border-radius: 10px 10px 6px 6px;
+  background: #0e1429;
+  border-top: 4px solid transparent;
+}
+
+.podium-slot.place-1 {
+  order: 2;
+  min-height: 145px;
+  border-top-color: #f5b942;
+  background: rgba(245, 185, 66, 0.14);
+}
+
+.podium-slot.place-2 {
+  order: 1;
+  min-height: 120px;
+  border-top-color: #cbd5e1;
+  background: rgba(203, 213, 225, 0.1);
+}
+
+.podium-slot.place-3 {
+  order: 3;
+  min-height: 100px;
+  border-top-color: #d97706;
+  background: rgba(217, 119, 6, 0.12);
+}
+
+.podium-rank {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.podium-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+.podium-votes {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.res-item.winner {
+  border-left-width: 4px;
+  background: #17203d;
+}
+
+.vote-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pitch-box {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pitch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.small-btn {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.bulk-pitch {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.bulk-pitch textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  background: #0a0e1d;
+  color: var(--text, #eef2ff);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  border: 1px solid #ffffff22;
+  border-radius: 12px;
+  padding: 0.55rem 0.85rem;
+  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 2;
+}
+
+.audio-bar input[type="range"] {
+  flex: 1;
+  min-width: 100px;
+  max-width: 180px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#trackStatus {
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+body.is-results .audio-bar {
+  display: flex !important;
+}
+
+/* Clean results-only mode after midnight */
+body.is-results .row,
+body.is-results #toggleLock,
+body.is-results #voter,
+body.is-results #category,
+body.is-results #nominee,
+body.is-results #vote,
+body.is-results #voterStatus,
+body.is-results label,
+body.is-results .pitch-box,
+body.is-results .card > p.muted {
+  display: none !important;
+}
+
+body.is-results .controls {
+  display: flex !important;
+}
+
+body.is-results #burst {
+  display: inline-block !important;
+  position: relative;
+  z-index: 2;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Flash-free midnight transition */
+.midnight-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 22%,
+    rgba(255, 210, 125, 0.2),
+    rgba(139, 92, 246, 0.12) 45%,
+    rgba(10, 12, 24, 0) 78%
+  );
+  transition: opacity 900ms ease-out;
+}
+
+body.midnight-transitioning .midnight-veil {
+  opacity: 1;
+}
+
+.midnight-banner {
+  position: fixed;
+  top: 1.1rem;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  z-index: 10;
+  pointer-events: none;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 150, 0.45);
+  background: rgba(16, 19, 34, 0.88);
+  color: #fff3d1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms ease;
+}
+
+body.midnight-transitioning .midnight-banner {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+body.midnight-transitioning .card {
+  animation: midnightCardReveal 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.midnight-transitioning .card:nth-of-type(2) {
+  animation-delay: 110ms;
+}
+
+body.midnight-transitioning .card:nth-of-type(3) {
+  animation-delay: 220ms;
+}
+
+@keyframes midnightCardReveal {
+  0% {
+    transform: translateY(14px) scale(0.985);
+    box-shadow: 0 0 0 rgba(255, 210, 125, 0);
+  }
+  55% {
+    box-shadow: 0 0 34px rgba(255, 210, 125, 0.16);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .midnight-veil,
+  .midnight-banner,
+  body.midnight-transitioning .card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
