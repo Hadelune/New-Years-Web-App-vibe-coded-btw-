@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>New Year Capsule & Roulette</title>
+  <title>New Year Capsule</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -24,10 +24,46 @@
       <ul id="notes"></ul>
     </section>
 
-    <section class="card">
-      <h2>Midnight Roulette</h2>
-      <p class="prompt" id="prompt">Hit spin for a toast or superlative.</p>
-      <button id="spin">Spin Prompt</button>
+<section class="card">
+      <h2>2026 Awards</h2>
+      <p class="muted" id="voterStatus">0 / 4 submitted</p>
+
+      <div class="ballot-form">
+        <label class="field">
+          <span>Who are you?</span>
+          <select id="voter">
+            <option value="">Select your name...</option>
+            <option value="Jasmin">Jasmin</option>
+            <option value="Stephene">Stephene</option>
+            <option value="Kathleen">Kathleen</option>
+            <option value="Mike">Mike</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Award Category</span>
+          <select id="category">
+            <option value="mvp">MVP of the Year</option>
+            <option value="fail">Funniest Fail</option>
+            <option value="midnight">Most Likely to Sleep Through Midnight</option>
+            <option value="main_char">Main Character Energy</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Your Vote</span>
+          <select id="nominee">
+            <option value="Jasmin">Jasmin</option>
+            <option value="Stephene">Stephene</option>
+            <option value="Kathleen">Kathleen</option>
+            <option value="Mike">Mike</option>
+          </select>
+        </label>
+
+        <button id="vote" class="full-btn">Save Vote</button>
+      </div>
+
+      <div id="results" class="results"></div>
     </section>
   </main>
 
